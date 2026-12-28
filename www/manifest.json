@@ -1,12 +1,12 @@
 {
-    "manifest_version": 2,
-    "version": "20190801",
     "name": "Open Composition",
-    "default_locale": "en",
+    "short_name": "Open Composition",
+    "lang": "en",
     "description": "Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.",
-    "author": "Alexander Christiaan Jacob",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
     "theme_color": "#ffffff",
-    "homepage_url": "https://opencomposition.com/",
-    "start_url": "https://opencomposition.com/",
+    "background_color": "#ffffff",
     "display": "fullscreen"
 }

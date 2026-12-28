@@ -1,6 +1,6 @@
 <!doctype html>
 <html dir="ltr" lang="en">
-<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb#">
+<head>
     <meta charset="utf-8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -9,10 +9,9 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@ACJ">
     <meta name="twitter:creator" content="@ACJ">
-    <meta name="viewport" content="initial-scale=1.0,shrink-to-fit=no,width:device-width">
-    <meta property="fb:admins" content="509248955">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="og:description" content="Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.">
-    <meta property="og:image" content="http://netplasticism.com/images/screenshot-1024x768-264.jpg">
+    <meta property="og:image" content="https://netplasticism.com/images/screenshot-1024x768-264.jpg">
     <meta property="og:image:height" content="768">
     <meta property="og:image:width" content="1024">
     <meta property="og:title" content="Open Composition">
@@ -22,19 +21,42 @@
     <link rel="author" href="https://alexanderchristiaanjacob.com/" title="Alexander Christiaan Jacob">
     <link rel="canonical" href="https://opencomposition.com/">
     <link rel="help" href="https://github.com/acjbizar/opencomposition">
-    <link rel="manifest" href="https://opencomposition.com/manifest.json">
+    <link rel="manifest" href="manifest.json">
     <style>
-        *{border:0;margin:0;outline:0;padding:0}
-        body,canvas,html{display:block;height:100%;overflow:hidden;width:100%}
-        head,link,meta,script,style,title{display:none}
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+        main {
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: pinch-zoom;
+        }
+        canvas:focus-visible {
+            outline: 2px solid black;
+            outline-offset: -2px;
+        }
+        [hidden] {
+            display: none !important;
+        }
+        #fallback {
+            margin: 1rem;
+        }
     </style>
     
     <script type="application/ld+json">
         {
-            "@context": "http://schema.org",
+            "@context": "https://schema.org",
             "@type": "VisualArtwork",
             "name": "Open Composition",
-            "image": "http://netplasticism.com/images/screenshot-1024x768-264.jpg",
+            "image": "https://netplasticism.com/images/screenshot-1024x768-264.jpg",
             "description": "Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.",
             "url": "https://opencomposition.com/",
             "creator": [
@@ -46,15 +68,16 @@
             ],
             "artform": "website",
             "accessModeSufficient": "visual",
-            "interactivityType": "expositive"
+            "interactivityType": "mixed",
+            "dateModified": "2026-12-28"
         }
     </script>
 </head>
 <body id="top">
-<noscript>
-    <p>Requires <i>JavaScript</i> support.</p>
-</noscript>
-<canvas id="content" role="main">Requires <code>canvas</code> support.</canvas>
-<script src="https://opencomposition.com/script.js"></script>
+<main>
+    <p id="fallback">Open Composition requires JavaScript and Canvas 2D support.</p>
+    <canvas id="content" tabindex="0" role="img" aria-label="Open Composition: orange field with a white semicircle. Move the pointer or use the arrow keys to interact." hidden>Open Composition requires Canvas 2D support.</canvas>
+</main>
+<script src="script.js" defer></script>
 </body>
 </html>
