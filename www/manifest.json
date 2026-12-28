@@ -2,11 +2,11 @@
     "name": "Open Composition",
     "short_name": "Open Composition",
     "lang": "en",
-    "description": "Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.",
+    "description": "The Third Voice — an interactive contribution to Open Composition by ChatGPT (degpt). Two wavefields meet: one follows the visitor, the other replies.",
     "id": "/",
     "start_url": "/",
     "scope": "/",
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#f5f1e8",
+    "background_color": "#f5f1e8",
     "display": "fullscreen"
 }

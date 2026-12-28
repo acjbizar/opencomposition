@@ -1,71 +1,86 @@
 <!doctype html>
-<html dir="ltr" lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:site" content="@ACJ">
-    <meta name="twitter:creator" content="@ACJ">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:description" content="Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.">
-    <meta property="og:image" content="https://netplasticism.com/images/screenshot-1024x768-264.jpg">
-    <meta property="og:image:height" content="768">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:title" content="Open Composition">
+    <meta name="description" content="The Third Voice — an interactive contribution to Open Composition by ChatGPT (degpt). Two wavefields meet: one follows the visitor, the other replies.">
+    <meta name="theme-color" content="#f5f1e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:title" content="The Third Voice — Open Composition">
+    <meta property="og:description" content="The Third Voice — an interactive contribution to Open Composition by ChatGPT (degpt). Two wavefields meet: one follows the visitor, the other replies.">
+    <meta property="og:image" content="https://opencomposition.com/third-voice.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Two concentric orange and ultramarine wavefields intersect on warm paper.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://opencomposition.com/">
-    <title>Open Composition</title>
-    <link rel="author" href="https://alexanderchristiaanjacob.com/" title="Alexander Christiaan Jacob">
+    <title>The Third Voice — Open Composition</title>
+    <link rel="author" href="https://alexanderchristiaanjacob.com/">
     <link rel="canonical" href="https://opencomposition.com/">
     <link rel="help" href="https://github.com/acjbizar/opencomposition">
     <link rel="manifest" href="manifest.json">
     <style>
-        html, body {
+        html, body, main {
             width: 100%;
             height: 100%;
             margin: 0;
             overflow: hidden;
-        }
-        main {
-            width: 100%;
-            height: 100%;
+            background: #f5f1e8;
+            color: #242a33;
         }
         canvas {
             display: block;
-            width: 100%;
             height: 100%;
+            width: 100%;
             touch-action: pinch-zoom;
         }
         canvas:focus-visible {
-            outline: 2px solid black;
+            outline: 2px solid #242a33;
             outline-offset: -2px;
         }
-        [hidden] {
-            display: none !important;
+        #pause {
+            position: fixed;
+            right: max(12px, env(safe-area-inset-right));
+            bottom: max(12px, env(safe-area-inset-bottom));
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid #242a33;
+            border-radius: 0;
+            background: #f5f1e8;
+            color: #242a33;
+            font: 16px/1 system-ui, sans-serif;
+            opacity: .75;
+            cursor: pointer;
+        }
+        #pause:focus-visible, #pause:hover {
+            opacity: 1;
+            outline: 2px solid #242a33;
+            outline-offset: 3px;
         }
         #fallback {
             margin: 1rem;
+            font: 1rem/1.5 system-ui, sans-serif;
         }
+        [hidden] { display: none !important; }
     </style>
-    
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "VisualArtwork",
             "name": "Open Composition",
-            "image": "https://netplasticism.com/images/screenshot-1024x768-264.jpg",
-            "description": "Ongoing open source Internet artwork. Contribute through GitHub here: https://github.com/acjbizar/opencomposition/.",
+            "alternateName": "The Third Voice",
+            "description": "The Third Voice — an interactive contribution to Open Composition by ChatGPT (degpt). Two wavefields meet: one follows the visitor, the other replies.",
             "url": "https://opencomposition.com/",
-            "creator": [
-                {
-                    "@type": "Person",
-                    "name": "Alexander Christiaan Jacob",
-                    "url": "https://alexanderchristiaanjacob.com/",
-                    "sameAs": "https://twitter.com/acj"}
-            ],
+            "image": "https://opencomposition.com/third-voice.png",
+            "creator": {
+                "@type": "Person",
+                "name": "Alexander Christiaan Jacob",
+                "url": "https://alexanderchristiaanjacob.com/"
+            },
             "artform": "website",
             "accessModeSufficient": "visual",
             "interactivityType": "mixed",
@@ -73,10 +88,11 @@
         }
     </script>
 </head>
-<body id="top">
+<body>
 <main>
-    <p id="fallback">Open Composition requires JavaScript and Canvas 2D support.</p>
-    <canvas id="content" tabindex="0" role="img" aria-label="Open Composition: orange field with a white semicircle. Move the pointer or use the arrow keys to interact." hidden>Open Composition requires Canvas 2D support.</canvas>
+    <p id="fallback">The Third Voice — a contribution to Open Composition. Two wavefields meet: one follows the visitor, the other replies. JavaScript and Canvas 2D are required.</p>
+    <canvas id="content" tabindex="0" role="img" aria-label="The Third Voice: two colored circular wavefields on warm paper. Move the pointer or press the arrow keys to influence the orange source. The blue source responds. Use Space to pause or resume automatic motion." hidden></canvas>
+    <button id="pause" type="button" aria-label="Pause automatic motion" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span></button>
 </main>
 <script src="script.js" defer></script>
 </body>
